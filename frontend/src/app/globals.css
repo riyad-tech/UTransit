@@ -1,0 +1,53 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --ut-navy: #102A43;
+  --ut-blue: #2563EB;
+  --ut-teal: #0D9488;
+  --ut-bg: #F5F7FB;
+  --ut-surface: #FFFFFF;
+  --ut-border: #E2E8F0;
+  --ut-text: #0F172A;
+  --ut-muted: #64748B;
+}
+
+.dark {
+  --ut-navy: #0B192C;
+  --ut-blue: #3B82F6;
+  --ut-teal: #14B8A6;
+  --ut-bg: #07111F;
+  --ut-surface: #0F1E33;
+  --ut-border: #1E334D;
+  --ut-text: #F1F5F9;
+  --ut-muted: #94A3B8;
+}
+
+html {
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+body {
+  background-color: var(--ut-bg);
+  color: var(--ut-text);
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Restrained custom scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(100, 116, 139, 0.35);
+  border-radius: 9999px;
+}
+
+/* MapLibre container polish */
+.maplibregl-canvas {
+  outline: none;
+}

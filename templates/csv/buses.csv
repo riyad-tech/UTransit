@@ -1,0 +1,2 @@
+bus_number,registration_number,name,bus_type,capacity,operational_status,primary_route_code,notes
+EXAMPLE-BUS-01,EXAMPLE-REG-0001,Replace With Official DIU Bus Name,standard,52,active,EXAMPLE-R1,Replace this sample row with official DIU Transport Office bus data

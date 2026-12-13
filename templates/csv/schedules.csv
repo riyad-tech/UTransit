@@ -1,0 +1,3 @@
+route_code,bus_number,direction,departure_time,arrival_time,days_of_week,is_holiday_schedule,is_active,notes
+EXAMPLE-R1,EXAMPLE-BUS-01,outbound,07:30,08:15,sat|sun|mon|tue|wed|thu,false,true,Replace with official departure time
+EXAMPLE-R1,EXAMPLE-BUS-01,return,16:30,17:15,sat|sun|mon|tue|wed|thu,false,true,Replace with official return time

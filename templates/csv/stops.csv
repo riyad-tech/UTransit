@@ -1,0 +1,3 @@
+code,name,landmark,latitude,longitude,is_campus_stop,is_active
+EXAMPLE-STP-01,Replace With Official Stop Name,Replace With Landmark,23.800000,90.350000,false,true
+EXAMPLE-STP-02,Replace With Campus Stop Name,Replace With Campus Gate,23.870000,90.320000,true,true

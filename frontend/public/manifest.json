@@ -1,0 +1,24 @@
+{
+  "name": "UTransit — University Transit",
+  "short_name": "UTransit",
+  "description": "Your Campus. Your Bus. Live. Smart university bus tracking and transportation platform.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#F5F7FB",
+  "theme_color": "#102A43",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

@@ -1,0 +1,2 @@
+code,name,origin_name,destination_name,color_hex,distance_km,estimated_duration_min,description,is_active
+EXAMPLE-R1,Replace With Official Route Name,Replace With Origin Stop,Replace With Destination Stop,#2563EB,0,0,Replace with official DIU route description,true

@@ -1,0 +1,116 @@
+services:
+  postgis:
+    image: postgis/postgis:17-3.5
+    container_name: utransit-postgis
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${DB_DATABASE:-utransit}
+      POSTGRES_USER: ${DB_USERNAME:-utransit}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?Set DB_PASSWORD in .env}
+    ports:
+      - "${DB_PORT_EXTERNAL:-5432}:5432"
+    volumes:
+      - utransit_pgdata:/var/lib/postgresql/data
+      - ./infra/postgres/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USERNAME:-utransit} -d ${DB_DATABASE:-utransit}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  redis:
+    image: redis:7-alpine
+    container_name: utransit-redis
+    restart: unless-stopped
+    command: redis-server --appendonly yes
+    ports:
+      - "${REDIS_PORT_EXTERNAL:-6379}:6379"
+    volumes:
+      - utransit_redis:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: ../infra/docker/backend.Dockerfile
+    container_name: utransit-backend
+    restart: unless-stopped
+    env_file:
+      - ./backend/.env
+    environment:
+      DB_CONNECTION: pgsql
+      DB_HOST: postgis
+      DB_PORT: 5432
+      REDIS_HOST: redis
+      REDIS_PORT: 6379
+      REDIS_CLIENT: predis
+    ports:
+      - "${API_PORT_EXTERNAL:-8000}:8000"
+    depends_on:
+      postgis:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+
+  reverb:
+    build:
+      context: ./backend
+      dockerfile: ../infra/docker/backend.Dockerfile
+    container_name: utransit-reverb
+    restart: unless-stopped
+    command: php artisan reverb:start --host=0.0.0.0 --port=8080
+    env_file:
+      - ./backend/.env
+    environment:
+      DB_CONNECTION: pgsql
+      DB_HOST: postgis
+      REDIS_HOST: redis
+      REDIS_CLIENT: predis
+    ports:
+      - "${REVERB_PORT_EXTERNAL:-8080}:8080"
+    depends_on:
+      - backend
+      - redis
+
+  queue:
+    build:
+      context: ./backend
+      dockerfile: ../infra/docker/backend.Dockerfile
+    container_name: utransit-queue
+    restart: unless-stopped
+    command: php artisan queue:work redis --sleep=3 --tries=3 --max-time=3600
+    env_file:
+      - ./backend/.env
+    environment:
+      DB_CONNECTION: pgsql
+      DB_HOST: postgis
+      REDIS_HOST: redis
+      REDIS_CLIENT: predis
+    depends_on:
+      - backend
+      - redis
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: ../infra/docker/frontend.Dockerfile
+    container_name: utransit-frontend
+    restart: unless-stopped
+    environment:
+      NEXT_PUBLIC_API_URL: ${NEXT_PUBLIC_API_URL:-http://localhost:8000/api}
+      NEXT_PUBLIC_REVERB_APP_KEY: ${REVERB_APP_KEY:-}
+      NEXT_PUBLIC_REVERB_HOST: ${REVERB_HOST:-localhost}
+      NEXT_PUBLIC_REVERB_PORT: ${REVERB_PORT_EXTERNAL:-8080}
+      NEXT_PUBLIC_REVERB_SCHEME: ${REVERB_SCHEME:-http}
+    ports:
+      - "${WEB_PORT_EXTERNAL:-3000}:3000"
+    depends_on:
+      - backend
+
+volumes:
+  utransit_pgdata:
+  utransit_redis:

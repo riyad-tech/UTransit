@@ -1,0 +1,24 @@
+name: utransit_mobile
+description: UTransit — DIU Passenger-Powered Live Bus GPS Contribution Mobile App
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: '>=3.4.0 <4.0.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+  http: ^1.2.2
+  geolocator: ^13.0.1
+  battery_plus: ^6.0.2
+  flutter_secure_storage: ^9.2.2
+  provider: ^6.1.2
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^5.0.0
+
+flutter:
+  uses-material-design: true

@@ -1,0 +1,3 @@
+route_code,stop_code,stop_order,direction,distance_from_start_km,estimated_minutes_from_start,average_dwell_seconds
+EXAMPLE-R1,EXAMPLE-STP-01,1,outbound,0,0,45
+EXAMPLE-R1,EXAMPLE-STP-02,2,outbound,10.0,30,45

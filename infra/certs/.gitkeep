@@ -1,0 +1,2 @@
+# Place fullchain.pem and privkey.pem here on the staging server.
+# Private keys (*.pem, *.key) are ignored by .gitignore.
