@@ -1,26 +1,70 @@
-# UTransit — University Transit
+<p align="center">
+  <img src="docs/assets/utransit-banner.svg" alt="UTransit — Your Campus. Your Bus. Live." width="100%" />
+</p>
 
-**Your Campus. Your Bus. Live.**  
-AI-powered university bus tracking and smart transportation platform designed for **Daffodil International University (DIU)**, powered by **Method 3 — Voluntary Student/Passenger GPS Crowdsourcing**.
+<p align="center">
+  <img src="docs/assets/utransit-logo.png" alt="UTransit Logo" width="72" height="72" />
+</p>
 
-[![Next.js](https://img.shields.io/badge/Frontend-Next.js_16_%2B_Tailwind_v4-102A43?style=flat-square)](frontend/)
-[![Laravel](https://img.shields.io/badge/Backend-Laravel_13_%2B_Reverb-2563EB?style=flat-square)](backend/)
-[![PostgreSQL](https://img.shields.io/badge/Database-PostgreSQL_%2B_PostGIS-0D9488?style=flat-square)](backend/database/)
-[![Flutter](https://img.shields.io/badge/Mobile-Flutter_Android_%26_iOS-02569B?style=flat-square)](mobile/)
+<h1 align="center">UTransit — University Transit</h1>
 
-> **Live Web Preview (GitHub Pages):** https://riyad-tech.github.io/UTransit/  
-> *(Static frontend preview — connect the Laravel 13 API via `NEXT_PUBLIC_API_URL` or run locally via Docker Compose for live GPS & WebSockets.)*
+<p align="center">
+  <strong>Your Campus. Your Bus. Live.</strong><br/>
+  AI-powered university bus tracking &amp; smart transportation platform for <strong>Daffodil International University (DIU)</strong>,<br/>
+  powered by <strong>Method 3 — Voluntary Student/Passenger GPS Crowdsourcing</strong>.
+</p>
+
+<p align="center">
+  <a href="https://riyad-tech.github.io/UTransit/"><img src="https://img.shields.io/badge/Live_Preview-GitHub_Pages-10B981?style=for-the-badge&logo=githubpages&logoColor=white" alt="Live Preview" /></a>
+  <a href="frontend/"><img src="https://img.shields.io/badge/Next.js_16-Tailwind_v4-102A43?style=for-the-badge&logo=nextdotjs&logoColor=white" alt="Next.js 16" /></a>
+  <a href="backend/"><img src="https://img.shields.io/badge/Laravel_13-Reverb_%2B_Sanctum-2563EB?style=for-the-badge&logo=laravel&logoColor=white" alt="Laravel 13" /></a>
+  <a href="backend/database/"><img src="https://img.shields.io/badge/PostgreSQL-PostGIS_%2B_Redis-0D9488?style=for-the-badge&logo=postgresql&logoColor=white" alt="PostgreSQL PostGIS" /></a>
+  <a href="mobile/"><img src="https://img.shields.io/badge/Flutter-Android_%26_iOS-02569B?style=for-the-badge&logo=flutter&logoColor=white" alt="Flutter" /></a>
+</p>
 
 ---
 
-## Key Capabilities
+## Live Screenshots
 
-- **Live Bus Tracking Map (`/map`)**: Interactive MapLibre GL JS map with OpenStreetMap tiles, route polylines, stop pins, custom bus markers, follow-bus mode, and transparent `LIVE` / `ESTIMATED` / `OFFLINE` status badges.
-- **Privacy-First Passenger GPS Crowdsourcing (`/share-gps`)**: Explicit bus confirmation & location consent, PostGIS/polyline route snapping, same-device deduplication, 3+ contributor spatial outlier filtering, teleportation spoof detection, confidence scoring (`0–100%`), and instant Stop Sharing. Raw student coordinates are never exposed publicly.
-- **Smart ETA Engine**: Route distance, verified live speed, stop dwell times, and schedule/delay patterns — never fabricates live traffic data.
-- **Student Experience (`/dashboard`, `/routes`, `/community`, `/notifications`)**: Route Explorer, Bus Search, Favourites, In-App & FCM Notifications, Bus/Route real-time chat rooms with reactions, Passenger Reports, and Lost & Found.
-- **Transport Administration (`/admin`)**: KPI analytics, Fleet/Route/Stop/Schedule/Trip CRUD, `REAL` vs `DEMO` data separation, validated CSV bulk import (`templates/csv/`), GPS monitoring, user management, CSV exports, and audit logs.
-- **Flutter Mobile Contributor App (`mobile/`)**: Battery-adaptive Android & iOS GPS contribution app with explicit opt-in and compliant foreground/background location manifests.
+### Live Bus Tracking Map (`/map`)
+Interactive **MapLibre GL JS** tracking dashboard with OpenStreetMap tiles, route polylines, custom bus markers, live/estimated/offline KPIs, search, status filters, and follow-bus mode.
+
+<p align="center">
+  <img src="docs/screenshots/live-map.png" alt="UTransit Live Bus Tracking Map" width="100%" />
+</p>
+
+### Landing & Platform Overview (`/`)
+<p align="center">
+  <img src="docs/screenshots/home-hero.png" alt="UTransit Landing Page" width="100%" />
+</p>
+
+### Student Dashboard (`/dashboard`) & Route Explorer (`/routes`)
+<table>
+  <tr>
+    <td width="50%">
+      <img src="docs/screenshots/dashboard.png" alt="UTransit Student Dashboard" width="100%" />
+      <p align="center"><sub><strong>Student Dashboard</strong> — Live fleet status, schedules, favourites &amp; notices</sub></p>
+    </td>
+    <td width="50%">
+      <img src="docs/screenshots/routes.png" alt="UTransit Route Explorer" width="100%" />
+      <p align="center"><sub><strong>Route Explorer</strong> — Corridors, ordered stops, operating buses &amp; search</sub></p>
+    </td>
+  </tr>
+</table>
+
+---
+
+## Core Features
+
+| Module | Highlights |
+| --- | --- |
+| **Live Bus Tracking** | Interactive MapLibre GL JS map, route polylines, stop pins, custom bus markers, follow-bus mode, transparent `LIVE` / `ESTIMATED` / `OFFLINE` badges, real-time Laravel Reverb updates. |
+| **GPS Crowdsourcing Engine** | Voluntary opt-in consent, PostGIS/polyline route snapping, same-device deduplication, 3+ contributor spatial outlier filtering, teleportation spoof detection, confidence scoring (`0–100%`), instant Stop Sharing. |
+| **Privacy by Architecture** | Individual student coordinates (`gps_reports`) and `device_hash` are never exposed publicly; only verified, route-snapped aggregate bus positions (`live_bus_positions`) are published. |
+| **Smart ETA Engine** | Calculates next-stop & destination ETAs from verified speed, route distance, stop dwell time, and schedule delay patterns — without fabricating live traffic. |
+| **Student App & Community** | Dashboard, Route Explorer, Bus Search, Favourites, In-App & FCM Notifications, real-time Bus/Route chat rooms with reactions, Passenger Reports, and Lost & Found. |
+| **Admin & Data Management** | KPI analytics, Fleet/Route/Stop/Schedule/Trip CRUD, `REAL` vs `DEMO` separation, validated CSV bulk import (`templates/csv/`), GPS monitoring, user RBAC (6 roles), CSV exports, and audit logs. |
+| **Flutter Mobile App** | Battery-adaptive Android & iOS GPS contributor app (`mobile/`) with explicit consent and compliant location manifests. |
 
 ---
 
@@ -28,13 +72,13 @@ AI-powered university bus tracking and smart transportation platform designed fo
 
 ```text
 UTransit/
-├── backend/                 # Laravel 13 API, Sanctum, Reverb, PostGIS migrations, 26 PHPUnit tests
-├── frontend/                # Next.js 16 (App Router), TypeScript, Tailwind CSS v4, MapLibre GL JS, PWA
-├── mobile/                  # Flutter Android & iOS GPS contribution app
-├── infra/                   # Dockerfiles, Nginx TLS/WSS proxy, PostgreSQL init, staging scripts
-├── templates/csv/           # Import-ready CSV templates for official DIU transport data
-├── docs/                    # REST API reference & Security/Privacy architecture
-├── docker-compose.yml       # Local development Docker stack
+├── backend/                   # Laravel 13 API, Sanctum, Reverb, PostGIS migrations, 26 PHPUnit tests
+├── frontend/                  # Next.js 16 (App Router), TypeScript, Tailwind CSS v4, MapLibre GL JS, PWA
+├── mobile/                    # Flutter Android & iOS GPS contribution app
+├── infra/                     # Dockerfiles, Nginx TLS/WSS proxy, PostgreSQL init, staging scripts
+├── templates/csv/             # Import-ready CSV templates for official DIU transport data
+├── docs/                      # REST API reference, Security/Privacy architecture, brand assets & screenshots
+├── docker-compose.yml         # Local development Docker stack
 └── docker-compose.staging.yml # Hardened staging stack (PostGIS, Redis, Reverb, Queue, Scheduler, Nginx)
 ```
 
@@ -61,7 +105,7 @@ npm run dev
 
 Open `http://localhost:3000`.
 
-### Seeded `[DEMO]` Accounts (Local Development Only)
+### Seeded `[DEMO]` Accounts (Development Only)
 - **Student:** `student@demo.utransit.edu` / `DemoPass123!`
 - **Transport Admin:** `admin@demo.utransit.edu` / `DemoPass123!`
 - **Super Admin:** `superadmin@demo.utransit.edu` / `DemoPass123!`

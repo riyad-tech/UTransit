@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 280" width="1200" height="280">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0B192C"/>
+      <stop offset="55%" stop-color="#102A43"/>
+      <stop offset="100%" stop-color="#163A5F"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#2563EB"/>
+      <stop offset="100%" stop-color="#0D9488"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1200" height="280" rx="24" fill="url(#bg)"/>
+
+  <!-- Subtle route line graphic on right -->
+  <path d="M 780 230 C 860 190, 910 110, 1000 115 C 1070 118, 1110 70, 1160 55" fill="none" stroke="url(#accent)" stroke-width="5" stroke-linecap="round" stroke-dasharray="10 8" opacity="0.65"/>
+  <circle cx="780" cy="230" r="8" fill="#2563EB" stroke="#FFFFFF" stroke-width="3"/>
+  <circle cx="1000" cy="115" r="8" fill="#0D9488" stroke="#FFFFFF" stroke-width="3"/>
+  <circle cx="1160" cy="55" r="10" fill="#10B981" stroke="#FFFFFF" stroke-width="3"/>
+
+  <!-- Exact UTransit Logo Mark -->
+  <g transform="translate(76, 82)">
+    <rect width="116" height="116" rx="28" fill="#2563EB"/>
+    <g transform="translate(20, 20) scale(3.16)" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M8 6v6"/>
+      <path d="M15 6v6"/>
+      <path d="M2 12h19.6"/>
+      <path d="M18 18h3s.5-1.7.8-2.8c.1-.4.2-.8.2-1.2s-.1-.8-.2-1.2l-1.4-5C20.1 6.8 19.1 6 18 6H4a2 2 0 0 0-2 2v10h3"/>
+      <circle cx="7" cy="18" r="2"/>
+      <path d="M9 18h5"/>
+      <circle cx="16" cy="18" r="2"/>
+    </g>
+  </g>
+
+  <!-- Title & Tagline -->
+  <text x="224" y="132" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, sans-serif" font-size="56" font-weight="800" fill="#FFFFFF" letter-spacing="-1">UTransit</text>
+  <rect x="478" y="96" width="116" height="30" rx="15" fill="#10B981" fill-opacity="0.18" stroke="#10B981" stroke-opacity="0.5"/>
+  <circle cx="496" cy="111" r="4.5" fill="#34D399"/>
+  <text x="508" y="116" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, sans-serif" font-size="13" font-weight="700" fill="#6EE7B7">DIU LIVE</text>
+
+  <text x="224" y="172" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, sans-serif" font-size="22" font-weight="600" fill="#93C5FD">Your Campus. Your Bus. Live.</text>
+  <text x="224" y="205" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, sans-serif" font-size="15" font-weight="400" fill="#CBD5E1">Passenger-Powered University Bus Tracking &amp; Smart Transportation Platform</text>
+</svg>
